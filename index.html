@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Spira — InSpirando você</title>
+  <meta name="description" content="Site institucional da Spira — software para estudantes. Layout responsivo, paleta de cores e tipografia baseados no material de referência." />
+
+  <!-- Paleta baseada no seu PowerPoint de referência -->
+  <!-- Como usar: salve este arquivo como index.html e abra no navegador. Substitua as imagens em /assets quando desejar. -->
+
+  <style>
+    :root{
+      --spira-bg: #EBF2FA; /* claro */
+      --spira-primary: #0D47A1; /* escuro */
+      --spira-accent: #367FF7;
+      --spira-accent-2: #4DAFFF;
+      --spira-dark: #0A0F1C;
+      --spira-gray: #6A6F6F;
+
+      --max-width: 1100px;
+      --radius: 14px;
+    }
+
+    /* Reset simples */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial;
+      color:var(--spira-dark);
+      background: linear-gradient(180deg,var(--spira-bg) 0%, #ffffff 60%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    .container{max-width:var(--max-width);margin:0 auto;padding:28px}
+
+    header{
+      position:sticky;top:0;background:rgba(255,255,255,0.8);backdrop-filter:blur(6px);z-index:40;border-bottom:1px solid rgba(10,15,28,0.06);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand .name{font-weight:700;color:var(--spira-primary);letter-spacing:0.2px}
+    nav ul{display:flex;gap:12px;list-style:none;margin:0;padding:0}
+    nav a{display:inline-block;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--spira-dark);font-weight:600}
+    nav a:hover{background:var(--spira-accent-2);color:white}
+
+    /* Mobile */
+    .menu-toggle{display:none;border:0;background:transparent;font-size:20px}
+    @media(max-width:880px){
+      nav ul{display:none}
+      .menu-toggle{display:inline-block}
+    }
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 480px;gap:32px;align-items:center;padding:44px 0}
+    .hero h1{font-size:40px;margin:0 0 12px}
+    .hero p{margin:0 0 18px;color:var(--spira-gray)}
+    .cta{display:inline-flex;gap:12px}
+    .btn{display:inline-block;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700}
+    .btn-primary{background:var(--spira-primary);color:white}
+    .btn-ghost{border:2px solid var(--spira-primary);color:var(--spira-primary);background:transparent}
+
+    /* Card & sections */
+    section{padding:36px 0}
+    .card{background:white;border-radius:var(--radius);box-shadow:0 8px 24px rgba(10,15,28,0.06);padding:18px}
+
+    /* About */
+    .two-col{display:grid;grid-template-columns:1fr 360px;gap:28px}
+    .two-col img{max-width:100%;border-radius:10px}
+    @media(max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .two-col{grid-template-columns:1fr}
+    }
+
+    /* Paleta */
+    .swatches{display:flex;flex-wrap:wrap;gap:10px}
+    .swatch{width:140px;height:110px;border-radius:10px;color:white;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-weight:700;box-shadow:inset 0 -20px 40px rgba(0,0,0,0.06)}
+    .swatch small{font-weight:600;opacity:0.95}
+
+    /* Typography showcase */
+    .type-sample{background:linear-gradient(180deg,white, #fbfbfb);padding:18px;border-radius:10px}
+
+    /* Grid for expansion blocks */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media(max-width:1100px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:680px){.grid-3{grid-template-columns:1fr}}
+
+    footer{padding:28px 0;color:var(--spira-gray)}
+
+    /* small utilities */
+    .muted{color:var(--spira-gray)}
+    .center{text-align:center}
+
+    /* Logo svg sizing */
+    .logo-svg{width:72px;height:72px}
+
+    /* Simple focus style for accessibility */
+    a:focus{outline:3px solid rgba(77,175,255,0.25);outline-offset:3px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <!-- SVG LOGO: espiral simples (substitua por sua marca final em /assets/logo.svg) -->
+        <a href="#home" aria-label="Spira home" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+         <img src="Spira.png" alt="" style="width: 150px;">
+        
+        </a>
+      </div>
+
+      <nav>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu">☰</button>
+        <ul id="main-menu">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#historia">História</a></li>
+          <li><a href="#paleta">Paleta</a></li>
+          <li><a href="#tipografia">Tipografia</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div>
+        <h1>Spira — <span style="color:var(--spira-accent)">Inspirando a crescer em cada volta</span></h1>
+        <p class="muted">Soluções que acompanham estudantes na jornada de aprendizado, organização e desenvolvimento pessoal — construídas com foco em evolução contínua.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#sobre">Saiba mais</a>
+          <a class="btn btn-ghost" href="#contato">Fale conosco</a>
+        </div>
+
+        <div style="margin-top:18px;color:var(--spira-gray);font-size:14px">
+          
+        </div>
+      </div>
+
+      
+      <div class="card center" aria-hidden="true">
+
+        <img src="Spirasimbolo.png" alt="" style="width: 150px; ">
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="two-col">
+        <div class="card">
+          <h2>Quem somos</h2>
+         
+          <p>
+            A Spira é uma empresa brasileira de software com foco em estudantes, criada para transformar o aprendizado e o desenvolvimento pessoal. Nossa inspiração vem da espiral — símbolo de evolução e crescimento contínuo. A cada volta, não estamos no mesmo lugar, mas mais preparados e confiantes para alcançar nossos objetivos.
+          </p>
+          <p>
+            A Spira oferece um conjunto de soluções que acompanham o estudante em sua jornada, apoiando organização, aprendizado, criatividade e desenvolvimento em diferentes áreas da vida. Acreditamos que crescer é estar em constante movimento, assim como uma espiral que nunca para de se expandir.
+          </p>
+          
+        </div>
+
+        <aside class="card">
+          <h3>Nossa missão</h3>
+          <p>Ajudar estudantes a alcançar seu pleno potencial, sempre evoluindo com suas necessidades e desafios.</p>
+
+          <h3 style="margin-top:18px">Destaques</h3>
+          <ul>
+            <li>Foco em usabilidade e simplicidade.</li>
+            <li>Design pensado para inspiração e progresso.</li>
+            <li>Escalável — pronto para novos módulos (planner, cursos, análises).</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="historia">
+      <div class="card">
+        <h2>Nossa história</h2>
+        <p>
+          A Spira nasceu de uma inspiração simples: as espirais desenhadas nos cadernos de infância do fundador. Aqueles traços, cheios de movimento e repetição, despertavam uma sensação de crescimento constante. Com o tempo, essa ideia evoluiu — como a própria espiral — e se transformou na visão da empresa: ajudar pessoas a crescerem de forma contínua, sempre em movimento.
+        </p>
+       
+      </div>
+    </section>
+
+    <section id="paleta">
+      <h2>Paleta de cores</h2>
+      <div class="grid-3" style="margin-top:12px">
+        <div class="card">
+          <div class="swatches">
+            <div class="swatch" style="background:var(--spira-bg);color:var(--spira-dark)">
+              <div>#EBF2FA</div>
+              <small>Fundo claro</small>
+            </div>
+            <div class="swatch" style="background:var(--spira-primary)">
+              <div>#0D47A1</div>
+              <small>Azul Escuro</small>
+            </div>
+            <div class="swatch" style="background:var(--spira-accent)">
+              <div>#367FF7</div>
+              <small>Azul Médio</small>
+            </div>
+            <div class="swatch" style="background:var(--spira-accent-2)">
+              <div>#4DAFFF</div>
+              <small>Azul Claro</small>
+            </div>
+            <div class="swatch" style="background:var(--spira-dark)">
+              <div>#0A0F1C</div>
+              <small>Texto escuro</small>
+            </div>
+            <div class="swatch" style="background:var(--spira-gray)">
+              <div>#6A6F6F</div>
+              <small>Neutro</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Observações de contraste</h3>
+      
+        </div>
+
+        <div class="card">
+          <h3>Como expandir a paleta</h3>
+         
+        </div>
+
+      </div>
+    </section>
+
+    <section id="tipografia">
+      <h2>Tipografia</h2>
+      <div class="card type-sample">
+        <p class="muted"> <strong>Segoe UI</strong></p>
+        <h3 style="font-family:'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial;">Spira — Header em Segoe UI (exemplo)</h3>
+        <p style="font-size:16px;">Aa Bb Cc — Lorem ipsum dolor sit amet, consectetur adipiscing elit. Exemplo de parágrafo com a tipografia sugerida para textos corridos.</p>
+
+        <h4>Como adicionar uma fonte web</h4>
+        
+      </div>
+    </section>
+
+    <section aria-label="exemplos" style="margin-top:12px">
+      <h2>Cards exemplos</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Produtos</h3>
+         
+        </div>
+
+        <div class="card">
+          <h3>Planos</h3>
+    
+        </div>
+
+        <div class="card">
+          <h3>Blog</h3>
+        
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="card">
+        <h2>Contato</h2>
+        <p>Substitua o e-mail abaixo pelo contato real da empresa:</p>
+        <p><strong>contato@spira.example</strong></p>
+
+        <form onsubmit="event.preventDefault();alert('Formulário de exemplo — configure o backend ou integrador de e-mail');" style="margin-top:12px">
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <input aria-label="Nome" placeholder="Seu nome" required style="flex:1;padding:10px;border-radius:8px;border:1px solid #ddd">
+            <input aria-label="Email" placeholder="seu@email.com" required style="flex:1;padding:10px;border-radius:8px;border:1px solid #ddd">
+          </div>
+          <textarea aria-label="Mensagem" placeholder="Mensagem" rows="4" style="width:100%;margin-top:10px;padding:10px;border-radius:8px;border:1px solid #ddd"></textarea>
+          <div style="margin-top:10px"><button class="btn btn-primary" type="submit">Enviar</button></div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="center">
+      <div class="muted">© <span id="year"></span> Spira — Todos os direitos reservados</div>
+    </footer>
+  </main>
+
+  <script>
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.querySelector('#main-menu');
+    toggle && toggle.addEventListener('click', ()=>{
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      if(menu.style.display === 'flex' || menu.style.display === 'block'){
+        menu.style.display = '';
+      } else {
+        menu.style.display = 'block';
+        menu.style.padding = '12px';
+        menu.style.background = 'white';
+        menu.style.position = 'absolute';
+        menu.style.right = '20px';
+        menu.style.top = '64px';
+        menu.style.boxShadow = '0 8px 20px rgba(10,15,28,0.08)';
+        menu.style.borderRadius = '10px';
+      }
+    });
+
+
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          document.querySelector(href)?.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      });
+    });
+
+  </script>
+</body>
+</html>
